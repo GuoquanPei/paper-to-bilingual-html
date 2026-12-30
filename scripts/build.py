@@ -36,7 +36,12 @@ def mathml(s):
     attrs=set('display mathvariant mathsize stretchy largeop movablelimits lspace rspace width height depth linethickness columnalign rowalign rowspacing columnspacing accent accentunder fence separator form scriptlevel displaystyle'.split())
     for el in node.iter():
         el.tag=el.tag.removeprefix('{http://www.w3.org/1998/Math/MathML}')
+        lang=el.attrib.pop('lang',None) if el.tag=='mtext' else None
         if el.tag not in allowed or set(el.attrib)-attrs:raise ValueError(f'Unsupported MathML {el.tag} {el.attrib}')
+        if lang is not None:
+            if lang not in ('zh-CN','en'):raise ValueError('Expected zh-CN or en for MathML text')
+            el.set('lang',lang)
+            el.set('class','zh' if lang=='zh-CN' else 'en')
         count={'mfrac':2,'msub':2,'msup':2,'msubsup':3,'mover':2,'munder':2,'munderover':3,'mroot':2}.get(el.tag)
         if count and len(el)!=count:raise ValueError('Check MathML children in '+el.tag)
     if node.tag!='math':raise ValueError('Use a math root')
@@ -106,7 +111,8 @@ class Reader:
         raw=base64.b64encode(path.read_bytes()).decode('ascii')
         if eq:w=int(min(w, max(100, w*96/float(self.current.get('dpi',240)))))
         dim=f'width="{w}"' if eq else f'width="{w}" height="{h}"'
-        return f'<img class="{"eqpic" if eq else "art"}" {dim} alt="{esc(alt)}" src="data:image/{mime};base64,{raw}">'
+        kind='eqpic' if eq else ('art portrait' if h > w*1.2 else 'art')
+        return f'<img class="{kind}" {dim} alt="{esc(alt)}" src="data:image/{mime};base64,{raw}">'
     def table(self,b):
         rows=b['rows'];cols=len(rows[0])
         if cols==0 or len(rows)<2:raise ValueError('Provide header and data rows')

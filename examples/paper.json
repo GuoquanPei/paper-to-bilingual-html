@@ -3,198 +3,77 @@
     "你只需要注意力机制",
     "Attention Is All You Need"
   ],
-  "journal": "NeurIPS 2017",
+  "journal": "Attention Is All You Need",
   "meta": [
+    "NeurIPS 2017",
     "arXiv:1706.03762v7",
     [
-      "中英导读",
-      "Bilingual reading guide"
-    ],
-    [
-      "摘要节选与算例",
-      "Excerpt and worked example"
+      "第 3–5 页 · 原图与公式选译",
+      "pp. 3–5 · Selected figures and equations"
     ]
   ],
-  "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin",
+  "authors": "Ashish Vaswani · Noam Shazeer · Niki Parmar · Jakob Uszkoreit · Llion Jones · Aidan N. Gomez · Łukasz Kaiser · Illia Polosukhin",
   "items": [
     {
       "type": "h",
-      "zh": "摘要选句",
-      "en": "From the abstract"
+      "level": 1,
+      "n": "3",
+      "zh": "模型架构",
+      "en": "Model Architecture"
     },
-    [
-      "我们提出了一种简洁的新型网络架构 Transformer。它完全依靠注意力机制，不再使用循环结构和卷积。",
-      "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
-    ],
-    {
-      "type": "note",
-      "zh": "本段译自原文摘要。以下为双语导读，算例和配图由本项目制作。",
-      "en": "The sentence above comes from the abstract. The commentary, worked example and chart below were prepared for this guide."
-    },
-    {
-      "type": "h",
-      "zh": "序列如何传递信息",
-      "en": "How information travels",
-      "n": "1"
-    },
-    [
-      "翻译长句时，一个词的含义可能取决于相隔很远的另一个词。循环网络需要逐步传递信息。在 Transformer 的编码器里，自注意力让每个位置在同一层中直接读取整句的信息。",
-      "A word may depend on another word far away in the sentence. A recurrent network relays information from step to step. In a Transformer encoder, self-attention lets each position draw on the entire sentence within a single layer."
-    ],
-    [
-      "这也解释了摘要中“完全依靠注意力机制”的含义。注意力负责在位置之间传递信息，前馈网络则分别处理各个位置的表示。模型还加入位置编码，以区分词序。",
-      "The key distinction is between exchanging information and transforming it. Attention connects positions. A feed-forward network then processes each position separately. Positional encodings supply information about word order."
-    ],
-    [
-      "解码时，模型需要预测下一个词。训练时可以并行处理目标序列，但要用掩码挡住未来的位置。实际生成译文时，模型仍需逐步输出。",
-      "The decoder predicts what comes next. During training, a mask hides future positions so the model can process the target sequence in parallel. At inference time it still generates the translation one step at a time."
-    ],
-    {
-      "type": "h",
-      "zh": "缩放点积注意力",
-      "en": "Scaled dot-product attention",
-      "n": "2"
-    },
-    {
-      "type": "h",
-      "zh": "从相似度到权重",
-      "en": "From scores to weights",
-      "n": "2.1",
-      "level": 2
-    },
-    [
-      "把每个位置提出的查询排成矩阵 Q，把可供匹配的键排成 K，与每个键对应的值排成 V。式（1）给出了计算过程。每一行的 softmax 都沿键所在的维度进行，得到的权重之和为 1。",
-      "Stack the queries as rows of Q, the keys as rows of K and their associated values as rows of V. In Eq. (1), softmax operates across the keys for each query. Each row of weights sums to 1."
-    ],
-    {
-      "type": "eq",
-      "n": "1",
-      "mathml": "<math><mrow><mi>Attention</mi><mrow><mo>(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo>)</mo></mrow><mo>=</mo><mi>softmax</mi><mrow><mo>(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>)</mo></mrow><mi>V</mi></mrow></math>"
-    },
-    [
-      "为什么要除以键向量维度 d<sub>k</sub> 的平方根？如果查询和键的分量相互独立、均值为 0、方差为 1，点积的方差就等于 d<sub>k</sub>。维度越高，分数之间的差异可能越大，softmax 就越容易把权重集中到少数位置，梯度也可能变得很小。",
-      "Why divide by the square root of the key dimension d<sub>k</sub>? If the query and key components are independent with mean 0 and variance 1, their dot product has variance d<sub>k</sub>. As the dimension grows, wider score gaps can push softmax towards highly concentrated weights and very small gradients."
-    ],
-    {
-      "type": "h",
-      "zh": "算例：一个查询与三个键",
-      "en": "One query and three keys",
-      "n": "2.2",
-      "level": 2
-    },
-    [
-      "设 d<sub>k</sub> = 4。一个查询与键 A、B、C 的点积依次为 4、2、0。缩放因子为 2，参与 softmax 计算的分数因此变为 2、1、0。图 1 比较了两组分数对应的权重。",
-      "Let d<sub>k</sub> = 4. A query scores 4, 2 and 0 against keys A, B and C. Dividing by 2 gives scores of 2, 1 and 0. Figure 1 compares the softmax weights before and after scaling."
-    ],
     {
       "type": "fig",
       "n": "1",
-      "image": "cover.png",
+      "image": "figure-1.webp",
+      "zh": "Transformer 模型架构。",
+      "en": "The Transformer - model architecture.",
       "short": [
-        "缩放对权重的影响",
-        "Effect of scaling"
+        "Transformer 模型架构",
+        "Transformer architecture"
       ],
-      "zh": "缩放前后的注意力权重。两组结果来自同一组点积，均为教学算例。",
-      "en": "Attention weights for the same dot products, with and without scaling. These are illustrative calculations.",
-      "gloss": "纵轴为键 A、B、C，横轴为注意力权重。灰蓝色表示未缩放，绿色表示已缩放。百分比保留一位小数。"
+      "gloss": "Inputs　输入\nInput Embedding　输入嵌入\nOutputs (shifted right)　输出（右移一位）\nOutput Embedding　输出嵌入\nPositional Encoding　位置编码\nMulti-Head Attention　多头注意力\nMasked Multi-Head Attention　带掩码的多头注意力\nAdd & Norm　残差相加与层归一化\nFeed Forward　前馈网络\nN×　重复 N 次\nLinear　线性变换\nSoftmax　Softmax 函数\nOutput Probabilities　输出概率"
     },
-    [
-      "缩放后，键 A 仍排在首位，但它的权重从 86.7% 降至 66.5%。如果对应的值分别为 10、20、30，用未取整的缩放后权重求加权和，输出约为 14.25。",
-      "Key A still ranks first after scaling, but its weight drops from 86.7% to 66.5%. For values of 10, 20 and 30, the weighted sum is approximately 14.25 using the unrounded weights after scaling."
-    ],
     {
       "type": "h",
-      "zh": "注意力头越多越好吗？",
-      "en": "Do more heads always help?",
-      "n": "3"
+      "level": 2,
+      "n": "3.2",
+      "zh": "注意力",
+      "en": "Attention"
     },
-    [
-      "多头注意力先把输入投影到不同的表示空间，各个头独立计算注意力，再拼接输出并做线性变换。基础模型的表示维度为 512，共有 8 个注意力头，每个头的键和值都是 64 维。",
-      "Multi-head attention projects the input into several spaces. Each head computes attention independently. The model concatenates the outputs and applies a linear map. The base configuration uses a model width of 512 and 8 heads, with 64 dimensions per key and value in each head."
-    ],
-    [
-      "表 1 按头数重新整理了原论文的英德翻译消融实验 [1]。在这组比较中，头数增加时，每个头的维度相应减小，从而保持计算量大致不变。",
-      "Table 1 groups the English–German ablation results by head count [1]. As the number of heads increases, each head becomes narrower to keep the computational budget comparable."
-    ],
     {
-      "type": "table",
-      "n": "1",
+      "type": "fig",
+      "n": "2",
+      "image": "figure-2.webp",
+      "zh": "（左）缩放点积注意力。（右）多头注意力由多个并行运行的注意力层组成。",
+      "en": "(left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.",
       "short": [
-        "头数与 BLEU",
-        "Heads and BLEU"
+        "缩放点积注意力与多头注意力",
+        "Scaled dot-product and multi-head attention"
       ],
-      "zh": "不同注意力头数下的英德翻译表现（newstest2013 开发集）。",
-      "en": "English–German translation quality by head count on the newstest2013 development set.",
-      "rows": [
-        [
-          [
-            "头数 h",
-            "Heads h"
-          ],
-          [
-            "每头维度 d<sub>k</sub> = d<sub>v</sub>",
-            "Width per head d<sub>k</sub> = d<sub>v</sub>"
-          ],
-          [
-            "困惑度 ↓",
-            "Perplexity ↓"
-          ],
-          "BLEU ↑"
-        ],
-        [
-          "1",
-          "512",
-          "5.29",
-          "24.9"
-        ],
-        [
-          "4",
-          "128",
-          "5.00",
-          "25.5"
-        ],
-        [
-          "8",
-          "64",
-          "4.92",
-          "<strong>25.8</strong>"
-        ],
-        [
-          "16",
-          "32",
-          "<strong>4.91</strong>",
-          "<strong>25.8</strong>"
-        ],
-        [
-          "32",
-          "16",
-          "5.01",
-          "25.4"
-        ]
-      ],
-      "note": [
-        "数据取自 Vaswani 等（2017）原文第 6.2 节实验，选取基础模型和 A 组配置。困惑度按子词计算。",
-        "Selected results from the base and group A configurations in §6.2 of Vaswani et al. (2017). Perplexity is measured per subword."
-      ]
+      "gloss": "Scaled Dot-Product Attention　缩放点积注意力\nMulti-Head Attention　多头注意力\nQ　查询矩阵\nK　键矩阵\nV　值矩阵\nMatMul　矩阵乘法\nScale　缩放\nMask (opt.)　掩码（可选）\nSoftMax　Softmax 函数\nLinear　线性变换\nConcat　拼接\nh　注意力头数"
     },
-    [
-      "从 1 个头增加到 8 个头，BLEU 从 24.9 升至 25.8。16 个头得到相同的 BLEU，32 个头反而降至 25.4。这个结果说明，在给定的计算预算和数据集上，继续增加头数未必能改善翻译质量。",
-      "Going from 1 to 8 heads raises BLEU from 24.9 to 25.8. With 16 heads the score stays the same, and with 32 it falls to 25.4. For this dataset and budget, adding more heads did not guarantee better translation."
-    ],
     {
       "type": "h",
-      "zh": "原文与出处",
-      "en": "Source and reading notes"
+      "level": 3,
+      "n": "3.2.1",
+      "zh": "缩放点积注意力",
+      "en": "Scaled Dot-Product Attention"
     },
-    [
-      "摘要选句及式（1）见 arXiv 第 7 版，注意力机制见原文第 3.2 节。头数实验取自原文表 3 的部分数据。本导读的章节和图表单独编号。",
-      "The abstract excerpt and Eq. (1) follow arXiv version 7. See §3.2 for attention and Table 3 of the original paper for the head-count study. Sections, figures and tables are numbered separately in this guide."
-    ],
     {
-      "type": "ref",
+      "type": "eq",
       "n": "1",
-      "zh": "你只需要注意力机制",
-      "en": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin. Attention Is All You Need. Advances in Neural Information Processing Systems 30, 2017. https://arxiv.org/abs/1706.03762v7"
+      "mathml": "<math><mrow><mi>Attention</mi><mrow><mo>(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo>)</mo></mrow><mo>=</mo><mi>softmax</mi><mrow><mo>(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant=\"normal\">T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>)</mo></mrow><mi>V</mi></mrow></math>"
+    },
+    {
+      "type": "h",
+      "level": 3,
+      "n": "3.2.2",
+      "zh": "多头注意力",
+      "en": "Multi-Head Attention"
+    },
+    {
+      "type": "eq",
+      "mathml": "<math><mtable><mtr><mtd><mi>MultiHead</mi><mo>(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo>)</mo><mo>=</mo><mi>Concat</mi><mo>(</mo><msub><mi>head</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>head</mi><mi>h</mi></msub><mo>)</mo><msup><mi>W</mi><mi>O</mi></msup></mtd></mtr><mtr><mtd><mtext lang=\"zh-CN\">其中　</mtext><mtext lang=\"en\">where　</mtext><msub><mi>head</mi><mi>i</mi></msub><mo>=</mo><mi>Attention</mi><mo>(</mo><mrow><mi>Q</mi><msubsup><mi>W</mi><mi>i</mi><mi>Q</mi></msubsup></mrow><mo>,</mo><mrow><mi>K</mi><msubsup><mi>W</mi><mi>i</mi><mi>K</mi></msubsup></mrow><mo>,</mo><mrow><mi>V</mi><msubsup><mi>W</mi><mi>i</mi><mi>V</mi></msubsup></mrow><mo>)</mo></mtd></mtr></mtable></math>"
     }
   ]
 }

@@ -10,11 +10,17 @@
 
 下载后用 Chrome、Edge 等浏览器打开，无需安装 Python，也可离线阅读。GitHub 的源码预览页不会运行阅读器。
 
-![《Attention Is All You Need》摘要中英对照。左栏高亮中文译文，右栏选中英文原句并显示批注工具。](examples/preview.png)
+![原论文图 2 的左右分图和中英图注，左侧为缩放点积注意力，右侧为多头注意力。](examples/preview.png)
 
-这份**节选导读**从 Transformer 的摘要原句和中文译文开始。读到缩放点积注意力时，可以放大图 1，圈出缩放前后变化最大的权重。再到表 1 对比不同注意力头数的 BLEU 分数，给实验结论写一条批注。
+这份**原图与公式节选**取自 Ashish Vaswani 等人的《Attention Is All You Need》（[NeurIPS 2017](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)，[arXiv 第 7 版](https://arxiv.org/pdf/1706.03762v7)）。点击图片可放大、勾画。展开「图表内文字译文」可逐项对照图中的英文标签。
 
-原作由 Ashish Vaswani 等人发表于 [NeurIPS 2017](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)。示例依据 [arXiv 第 7 版](https://arxiv.org/pdf/1706.03762v7) 编写，引用摘要中的一个句子，讲解原文式（1），并选取原文表 3 的基础模型和 A 组实验数据。其余双语讲解、数值算例与配图由本项目编写和绘制。下载的示例不含预置批注。
+| 原稿位置 | 阅读器内容 |
+| --- | --- |
+| [第 3 页](https://arxiv.org/pdf/1706.03762v7#page=3) | [图 1](examples/figure-1.webp)　Transformer 模型架构 |
+| [第 4 页](https://arxiv.org/pdf/1706.03762v7#page=4) | [图 2](examples/figure-2.webp)　缩放点积注意力和多头注意力，及式（1） |
+| [第 5 页](https://arxiv.org/pdf/1706.03762v7#page=5) | 多头注意力及各注意力头的定义，沿用原文的无编号排版 |
+
+两幅图均按 PDF 原版面完整提取，保留英文标注、箭头、颜色和原编号。图注按原句翻译。原论文首页列明图表转载条件，本学术节选注明原作者与出处。下载版不含预置笔记。若要对照阅读相关正文，可[从本地原稿生成含正文的版本](#从原版-pdf-生成正文节选)。
 
 ## 如何使用阅读器
 
@@ -42,7 +48,7 @@ git clone https://github.com/GuoquanPei/paper-to-bilingual-html.git "$HOME/.agen
 
 提供有权处理的英文论文，在对话中输入下面的请求。
 
-> 使用 $paper-to-bilingual-html 把这篇英文论文全文翻译成简体中文，保留图表、公式和参考文献，生成支持中英文切换、逐段对照、批注和勾画的离线 HTML。
+> 使用 $paper-to-bilingual-html 把这篇英文论文全文翻译成简体中文，使用原图，逐段核对译文，保留图表编号、公式和参考文献，生成支持中英文切换、逐段对照、批注和勾画的离线 HTML。
 
 扫描件、双栏排版和复杂公式需要核对。处理保密稿件前请确认所用助手与工作环境符合稿件的保密要求。输出网页可离线阅读，制作过程中的数据处理取决于所选助手和环境。
 
@@ -55,7 +61,18 @@ python -m pip install -r requirements.txt
 python scripts/build.py examples/paper.json build/demo.html
 ~~~
 
-[示例输入](examples/paper.json) 包含中英段落、表格、图像和 MathML 公式。每个双语数组依次放中文和英文。完整字段和校对流程见 [SKILL.md](SKILL.md)。纯文本组装只需标准库，内嵌图片使用 Pillow。
+[示例输入](examples/paper.json) 包含原图、中英图注、图内标签译文和 MathML 公式。每个双语数组依次放中文和英文。完整字段和校对流程见 [SKILL.md](SKILL.md)。纯文本组装只需标准库，内嵌图片使用 Pillow。
+
+### 从原版 PDF 生成正文节选
+
+将 [arXiv:1706.03762v7](https://arxiv.org/pdf/1706.03762v7) 保存为 `work/1706.03762v7.pdf`。下列命令在本地提取原图和 5 段英文正文，按段落配对中文译文，包括图 1 下方的段落、第 3.2.1 节前两段和第 3.2.2 节前两段。脚本合并第 4 至 5 页的跨页段落，保留公式下标。仅适用于上述版次。
+
+~~~bash
+python examples/from_pdf.py work/1706.03762v7.pdf build/attention --include-text
+python scripts/build.py build/attention/paper.json build/attention.html
+~~~
+
+省略 `--include-text` 可重建上方的图文示例。[提取脚本](examples/from_pdf.py) 记录了原页和裁切坐标，使用 500 dpi 渲染原图，采用无损 WebP 编码，并逐字核对两条英文图注。输出目录应与示例目录分开。
 
 ### 从 PDF 提取材料
 
