@@ -4,23 +4,25 @@
 
 **源码公开 · 仅限非商业使用**　[许可条款](LICENSE) · [技能说明](SKILL.md)
 
-## 试读《Attention Is All You Need》
+## 《Attention Is All You Need》中英全文对照
 
-**[下载双语示例 HTML](https://github.com/GuoquanPei/paper-to-bilingual-html/raw/refs/heads/main/examples/reader.html)**　·　[查看示例输入](examples/paper.json)　·　[阅读原论文](https://arxiv.org/abs/1706.03762v7)
+**[下载完整双语 HTML](https://github.com/GuoquanPei/paper-to-bilingual-html/raw/refs/heads/main/examples/reader.html)**　·　[查看双语输入](examples/paper.json)　·　[核对原版 PDF](https://arxiv.org/pdf/1706.03762v7)
 
-下载后用 Chrome、Edge 等浏览器打开，无需安装 Python，也可离线阅读。GitHub 的源码预览页不会运行阅读器。
+下载后用 Chrome、Edge 或其他现代浏览器打开即可离线阅读。正文、译文、图表、公式和批注工具均内嵌在同一个文件中。GitHub 的源码预览页不会运行阅读器。
 
-![原论文图 2 的左右分图和中英图注，左侧为缩放点积注意力，右侧为多头注意力。](examples/preview.png)
+![双语模式下的论文标题、作者、目录及中英文摘要](examples/preview.png)
 
-这份**原图与公式节选**取自 Ashish Vaswani 等人的《Attention Is All You Need》（[NeurIPS 2017](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)，[arXiv 第 7 版](https://arxiv.org/pdf/1706.03762v7)）。点击图片可放大、勾画。展开「图表内文字译文」可逐项对照图中的英文标签。
+本示例按 Ashish Vaswani 等人的《Attention Is All You Need》（[NIPS 2017](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)，[arXiv:1706.03762v7](https://arxiv.org/abs/1706.03762v7)）制作。中文为本项目的非官方译文，保留原文编号。读者可通过目录跳转，也可点击正文中的引文编号、图号和表号核对上下文。
 
-| 原稿位置 | 阅读器内容 |
+| 原稿内容 | 在阅读器中查看 |
 | --- | --- |
-| [第 3 页](https://arxiv.org/pdf/1706.03762v7#page=3) | [图 1](examples/figure-1.webp)　Transformer 模型架构 |
-| [第 4 页](https://arxiv.org/pdf/1706.03762v7#page=4) | [图 2](examples/figure-2.webp)　缩放点积注意力和多头注意力，及式（1） |
-| [第 5 页](https://arxiv.org/pdf/1706.03762v7#page=5) | 多头注意力及各注意力头的定义，沿用原文的无编号排版 |
+| 摘要、正文第 1–7 节、作者贡献、脚注及致谢 | 顶栏切换中文、英文或逐段对照。标题下可展开作者单位与通信信息。 |
+| 图 1–5 | 保留原图、分图和图内英文。图注逐句对照，展开「图表内文字译文」可查阅标签和附录例句。 |
+| 表 1–4 | 表内数据可复制。点击「查看原表」可核对 PDF 中的原始布局、合并单元格与加粗项。 |
+| 公式 | 使用 MathML 排版式（1）到式（3），保留多头注意力和正弦、余弦位置编码的无编号公式。 |
+| 参考文献与附录 | 完整保留 40 条英文著录，并附中文题名。文后收录原稿第 13–15 页的注意力可视化。 |
 
-两幅图均按 PDF 原版面完整提取，保留英文标注、箭头、颜色和原编号。图注按原句翻译。原论文首页列明图表转载条件，本学术节选注明原作者与出处。下载版不含预置笔记。若要对照阅读相关正文，可[从本地原稿生成含正文的版本](#从原版-pdf-生成正文节选)。
+原文摘要和表 2 的英译法 BLEU 分数为 41.8，第 6.1 节正文为 41.0。中英文均照录各处数值。
 
 ## 如何使用阅读器
 
@@ -61,18 +63,18 @@ python -m pip install -r requirements.txt
 python scripts/build.py examples/paper.json build/demo.html
 ~~~
 
-[示例输入](examples/paper.json) 包含原图、中英图注、图内标签译文和 MathML 公式。每个双语数组依次放中文和英文。完整字段和校对流程见 [SKILL.md](SKILL.md)。纯文本组装只需标准库，内嵌图片使用 Pillow。
+[示例输入](examples/paper.json) 包含逐段对齐的中英文、原图、表格、公式和参考文献。各内容块的 `pages` 记录对应的 PDF 页码。每个双语数组依次放中文和英文。完整字段和校对流程见 [SKILL.md](SKILL.md)。纯文本组装只需标准库，内嵌图片使用 Pillow。
 
-### 从原版 PDF 生成正文节选
+### 从原版 PDF 复核图表
 
-将 [arXiv:1706.03762v7](https://arxiv.org/pdf/1706.03762v7) 保存为 `work/1706.03762v7.pdf`。下列命令在本地提取原图和 5 段英文正文，按段落配对中文译文，包括图 1 下方的段落、第 3.2.1 节前两段和第 3.2.2 节前两段。脚本合并第 4 至 5 页的跨页段落，保留公式下标。仅适用于上述版次。
+上面的构建命令可以直接生成全文。若要重新提取原图和原表，请将 [arXiv 第 7 版](https://arxiv.org/pdf/1706.03762v7) 保存为 `work/1706.03762v7.pdf`，然后执行以下命令。
 
 ~~~bash
-python examples/from_pdf.py work/1706.03762v7.pdf build/attention --include-text
+python examples/from_pdf.py work/1706.03762v7.pdf build/attention
 python scripts/build.py build/attention/paper.json build/attention.html
 ~~~
 
-省略 `--include-text` 可重建上方的图文示例。[提取脚本](examples/from_pdf.py) 记录了原页和裁切坐标，使用 500 dpi 渲染原图，采用无损 WebP 编码，并逐字核对两条英文图注。输出目录应与示例目录分开。
+[提取脚本](examples/from_pdf.py) 仅适用于这篇论文的第 7 版。它按记录的页面和坐标渲染 5 幅插图和 4 张原表，使用无损 WebP 编码，并将已校对的完整双语输入复制到输出目录。脚本不向外部服务发送 PDF。
 
 ### 从 PDF 提取材料
 
@@ -107,4 +109,4 @@ python scripts/verify.py build/demo.html --screens build/check
 
 本项目采用[非商业使用许可 1.0](LICENSE)。允许依许可进行非商业学习、研究、修改和分享。未经权利人事先另行书面授权，禁止销售、提供收费服务、商业集成和其他商业使用。发布修改版时请保留许可、版权声明并说明改动。发布生成的 HTML 时请保留内嵌阅读器的许可注释。
 
-《Attention Is All You Need》原文及相关第三方材料的权利归原权利人。项目许可不对这些材料另行授权。论文、译文和个人笔记等独立内容的权利归属不因使用本工具而改变。第三方依赖适用各自的许可。提交问题时，请只附可公开的最小示例。
+《Attention Is All You Need》原文及相关第三方材料的权利归原权利人。原稿首页的图表转载说明已随文保留。项目许可不对这些材料另行授权。论文、译文和个人笔记等独立内容的权利归属不因使用本工具而改变。第三方依赖适用各自的许可。提交问题时，请只附可公开的最小示例。

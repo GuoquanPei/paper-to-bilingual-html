@@ -114,21 +114,33 @@ class Reader:
         kind='eqpic' if eq else ('art portrait' if h > w*1.2 else 'art')
         return f'<img class="{kind}" {dim} alt="{esc(alt)}" src="data:image/{mime};base64,{raw}">'
     def table(self,b):
-        rows=b['rows'];cols=len(rows[0])
-        if cols==0 or len(rows)<2:raise ValueError('Provide header and data rows')
+        def cell(v):
+            # A spanned value represents one source cell, never a duplicated measurement.
+            if not isinstance(v,dict):return v,1
+            span=v.get('colspan',1)
+            if type(span) is not int or not 1<=span<=1000:raise ValueError('Invalid colspan')
+            return v['value'],span
+        rows=b['rows']
+        if len(rows)<2 or not rows[0]:raise ValueError('Provide header and data rows')
+        cols=sum(cell(v)[1] for v in rows[0])
         tab=f'<div class="sidehint" hidden>'+ui('左右滑动查看完整表格　↔','Scroll horizontally for all columns　↔')+'</div><div class="scroll" tabindex="0"><table class="paper'+(' long' if cols>6 else ' compact' if cols<=3 else '')+'"><thead>'
         for j,row in enumerate(rows):
             if not isinstance(row,list):raise ValueError('Each table row must be a list')
-            if j and len(row)==1 and cols>1:
+            if j and len(row)==1 and cols>1 and not isinstance(row[0],dict):
                 tab+=f'<tr class="group"><th colspan="{cols}"><span>{shared(row[0])}</span></th></tr>'
                 continue
-            if len(row)!=cols:raise ValueError(f'Table row {j+1}, expected {cols} columns, got {len(row)}')
+            cells=[cell(v) for v in row]
+            width=sum(span for v,span in cells)
+            if width!=cols:raise ValueError(f'Table row {j+1}, expected {cols} columns, got {width}')
             tab+='<tr>'
-            for i,v in enumerate(row):
-                if i==0 or j==0:tab+='<th scope="'+('row' if j else 'col')+'">'+shared(v)+'</th>'
+            for i,(v,span) in enumerate(cells):
+                extra=f' colspan="{span}"' if span>1 else ''
+                body=dual(*map(self.fmt,both(v))) if isinstance(v,list) else self.fmt(str(v))
+                if i==0 or j==0:
+                    tab+='<th scope="'+('row' if j else 'col')+'"'+extra+'>'+body+'</th>'
                 else:
                     num=bool(re.fullmatch(r'[+–−.,%/\d±\s*-]+',str(v)))
-                    tab+=f'<td class="{"numeric" if num else ""}">'+shared(v)+'</td>'
+                    tab+=f'<td class="{"numeric" if num else ""}"{extra}>'+body+'</td>'
             tab+='</tr>'
             if j==0:tab+='</thead><tbody>'
         return tab+'</tbody></table></div>'
@@ -162,7 +174,15 @@ class Reader:
         caption=paired(cz,ce,'caption')
         note=paired(*map(self.fmt,both(b['note'])),'tnote') if b.get('note') else ''
         if t=='table' and 'rows' in b:
-            return f'<section class="tabular anchor" id="{id_}"><div class="tabletop">{caption}<button class="wide" aria-label="展开表格 / Expand table">{expand}</button></div>'+self.table(b)+note+'</section>'
+            original=''
+            if b.get('source_image'):
+                pic=self.image(b['source_image'],lz+' · '+sz+' / '+le+' · '+se)
+                original=('<details class="original"><summary>'+ui('查看原表','View original table')+
+                          '</summary><figure><button class="visual" aria-label="放大原表 / Enlarge original table">'+
+                          pic+f'<span class="expand">{expand}</span></button></figure></details>')
+            return (f'<section class="tabular anchor" id="{id_}"><div class="tabletop">{caption}'
+                    f'<button class="wide" aria-label="展开表格 / Expand table">{expand}</button></div>'+
+                    self.table(b)+note+original+'</section>')
         if t=='alg' and 'steps' in b:
             alg=f'<section class="algorithm" id="{id_}"><h4 class="anchor">'+dual(cz,ce)+'</h4>'
             for j,p in enumerate(b['steps'],1):

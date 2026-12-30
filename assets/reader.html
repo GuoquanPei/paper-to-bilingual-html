@@ -146,6 +146,13 @@ table.paper th,table.paper td{white-space:normal;min-width:55px;padding:8px 10px
 table.paper tr:not(.group)>:first-child{min-width:108px;max-width:190px}
 table.paper td.numeric{white-space:nowrap}
 table.paper.long{min-width:760px}
+.original{margin-top:12px;font:14px/1.9 var(--sans)}
+.original figure{margin-top:10px}
+[data-mode=both] :is(td,th)>.en{display:block;color:var(--muted);font-size:.92em;margin-top:3px}
+table.paper td:has(sup){white-space:nowrap}
+table.paper.long tr:not(.group)>:first-child{min-width:70px}
+table.paper.long td,table.paper.long th{padding-inline:7px}
+.aff,.tnote,.para,.refs,.notes{overflow-wrap:anywhere}
 table.paper.compact{min-width:0}
 .para a{white-space:nowrap}
 .para .math{white-space:normal}
@@ -155,7 +162,9 @@ table.paper tbody td{text-wrap:pretty}
 .mathbox math{display:block math;width:max-content;max-width:none}
 #viewer .tabular{max-width:100%}
 [data-mode=both] :is(td,th) .en{display:block;font-size:.9em;color:#536c65}
-.tnote{font-size:13px;margin:12px 0}
+.tnote{font-size:14px;margin:12px 0}
+.tnote sub,.tnote sup{font-size:.78em}
+.tnote sup sub{font-size:.82em}
 .refs{padding:0;list-style:none}
 .refs li{display:flex;align-items:baseline;gap:12px;padding:14px 5px;font:16px/1.65 var(--serif);border-bottom:1px solid var(--rule)}
 .refs .idx{width:34px;flex:none;color:var(--main);font:14px var(--sans)}
@@ -215,6 +224,7 @@ body:has(dialog[open]),body.menu-open{overflow:hidden}
  :root{--size:10.5pt}body{color:#000}header,aside,.float,.wide,.expand,.dialogbar,#overlay{display:none!important}
  .shell{display:block;max-width:none;padding:0}main{padding:0}h1{font-size:21pt}h2,h3,h4,.caption{break-after:avoid}
  figure,.equation,table,tr,.step,.refs li{break-inside:avoid}
+ .original{display:none}
  .picture:has(.case){break-inside:auto}.notes{display:none}.visual{padding:0;border:0}
  .visual img{max-height:135mm;width:auto;max-width:100%;margin:auto}.scroll{overflow:visible}
  table[class]{min-width:0;width:100%;font-size:7pt}table[class] tr>*{padding:4px 2px;min-width:0;white-space:normal;position:static}
@@ -334,7 +344,10 @@ $('.ctab').onclick=()=>tabs(false);$('.ftab').onclick=()=>tabs(true);
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('a[href^="#"]');if(!a)return;
  menuOpen(false);
- if(a.closest('main .para, main .caption, main .step')){
+ if(a.closest('#viewer')){
+  returnAnchor=document.getElementById(a.hash.slice(1)) ? mainTable : null;
+  $('#back').hidden=!returnAnchor;light.close();
+ }else if(a.closest('main .para, main .caption, main .step, main .tabular, main .tnote')){
   returnAnchor=a.closest('.anchor');$('#back').hidden=false;
  }else{$('#back').hidden=true;returnAnchor=null}
  if(a.hash==='#top'){ev.preventDefault();scrollTo(0,0)}
@@ -349,7 +362,9 @@ function zoomTo(n){
  viewer.scrollLeft=mx*photo.clientWidth-viewer.clientWidth/2;viewer.scrollTop=my*photo.clientHeight-viewer.clientHeight/2;
 }
 function fit(){if(!photo)return;fitWidth=Math.min(viewer.clientWidth-32,(viewer.clientHeight-32)*photo.naturalWidth/photo.naturalHeight);zoomTo(1);viewer.scrollTo(0,0)}
+let mainTable=null;
 function openItem(el,isFig){
+ mainTable=isFig?null:el;
  let id=el.id,li=$('#figlist a[href="#'+id+'"]'),name=Array.from(li.querySelectorAll(eng()?'.en':'.zh')).map(x=>x.textContent).join('　');
  $('#itemname').textContent=name;$('.zcontrols').hidden=!isFig;
  viewer.replaceChildren();photo=null;light.showModal();viewer.scrollTo(0,0);
@@ -357,10 +372,10 @@ function openItem(el,isFig){
   photo=el.querySelector('img').cloneNode();viewer.append(photo);
   photo.onclick=()=>zoomTo(zoom>1?1:2.3);if(photo.naturalWidth)fit();else photo.onload=fit;
  }else{
-  const tab=el.cloneNode(true);tab.removeAttribute('id');tab.querySelector('button').remove();viewer.append(tab);
+  const tab=el.cloneNode(true);tab.removeAttribute('id');tab.querySelector('button').remove();tab.querySelector('.original')?.remove();viewer.append(tab);
  }
 }
-all('.visual').forEach(b=>b.onclick=()=>openItem(b.closest('figure'),true));
+all('.visual').forEach(b=>b.onclick=()=>openItem(b.closest('figure[id],.tabular'),true));
 all('.wide').forEach(b=>b.onclick=()=>openItem(b.closest('.tabular'),false));
 $('#in').onclick=()=>zoomTo(zoom*1.45);$('#out').onclick=()=>zoomTo(zoom/1.45);$('#fit').onclick=fit;
 $('#close').onclick=()=>light.close();
