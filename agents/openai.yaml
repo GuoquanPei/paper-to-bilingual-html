@@ -1,0 +1,7 @@
+interface:
+  display_name: 英文论文转中英双语 HTML
+  short_description: 将英文论文翻译为离线中英双语 HTML，支持对照阅读、高亮划线、批注勾画和另存副本
+  default_prompt: 请使用 $paper-to-bilingual-html 将上传的英文论文全文翻译为中文，保留图表、公式与参考文献，生成可切换中文、英文和中英对照，支持高亮、批注、勾画和另存的离线
+    HTML。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg

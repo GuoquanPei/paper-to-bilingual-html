@@ -1,0 +1,22 @@
+{
+  "title": ["用网格采样估算果园树冠覆盖率", "Estimating Orchard Canopy Cover with a Sampling Grid"],
+  "journal": "Bilingual Reader",
+  "meta": [["阅读器示例", "Reader demo"], ["模拟数据", "Simulated data"]],
+  "items": [
+    {"type": "h", "zh": "摘要", "en": "Abstract"},
+    ["我们用同一组网格点比较两个模拟样地的树冠覆盖率。样地 A 的覆盖率从 56% 增至 72%，样地 B 的覆盖率从 48% 增至 60%。两个样地的增幅相差 4 个百分点。", "We compared canopy cover in two simulated plots using the same sampling grid. Cover increased from 56% to 72% in plot A and from 48% to 60% in plot B. The gains differed by 4 percentage points."],
+    {"type": "h", "n": "1", "zh": "测量方法", "en": "Measurement method"},
+    ["每次测量均使用 100 个固定网格点。若网格点落在树冠投影内，则将其计入覆盖点数。树冠覆盖率 C 按式（1）计算。", "Each measurement used 100 fixed grid points. We counted a point as covered if it fell within the canopy projection. Canopy cover C was calculated using Eq. (1)."],
+    {"type": "eq", "n": "1", "mathml": "<math><mi>C</mi><mo>=</mo><mfrac><mi>k</mi><mi>N</mi></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math>"},
+    ["其中，k 为覆盖点数，N 为网格点总数。", "Here, k denotes the number of covered points and N is the total number of grid points."],
+    {"type": "h", "n": "2", "zh": "结果与讨论", "en": "Results and discussion"},
+    ["图 1 展示了观测期间两个样地的变化。表 1 列出了各次观测的模拟值。", "Figure 1 shows how cover changed in both plots. Table 1 lists the simulated values for each observation."],
+    {"type": "fig", "n": "1", "image": "cover.png", "zh": "两个样地的树冠覆盖率变化。", "en": "Changes in canopy cover in the two plots.", "gloss": "Plot A 和 Plot B 分别为样地 A、B。横轴为观测月份，纵轴为树冠覆盖率（%）。"},
+    {"type": "table", "n": "1", "zh": "各月的树冠覆盖率（%）。", "en": "Monthly canopy cover (%).", "rows": [
+      [["样地", "Plot"], ["5 月", "May"], ["6 月", "June"], ["7 月", "July"], ["8 月", "August"]],
+      ["A", "56", "61", "68", "72"], ["B", "48", "51", "57", "60"]
+    ]},
+    {"type": "h", "n": "3", "zh": "局限性", "en": "Limitations"},
+    ["以上数据仅用于演示双语阅读和批注功能，不能据此判断实际果园的生长状况。", "These data illustrate bilingual reading and annotation only. They cannot be used to infer growing conditions in a real orchard."]
+  ]
+}
