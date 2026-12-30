@@ -33,28 +33,19 @@ description: 将用户提供的英文论文、期刊投稿稿件、预印本或�
 
 ## 组装输入
 
-在 `$W/paper.json` 编写 JSON。可用本地 Python 将已校对的英文段落、翻译映射、表格和图像路径合并为下列结构。双语数组始终为中文在前、英文在后。示例为虚构短文，仅说明格式。
+在 `$W/paper.json` 编写 JSON。可用本地 Python 将已校对的英文段落、翻译映射、表格和图像路径合并为下列结构。双语数组始终为中文在前、英文在后。格式示例取自《Attention Is All You Need》双语导读。完整的 [示例输入](examples/paper.json) 与 [示例图](examples/cover.png) 可直接用来重建 [离线阅读器](examples/reader.html)。公开示例中的导读与算例用于展示功能，转换用户指定的稿件时应按要求翻译原文，不添加示例中的讲解或数据。
 
 ```json
 {
-  "title":["果实计数","Fruit counting"],
-  "journal":"Example Journal",
-  "authors":"A. Example<sup>1</sup>",
-  "affiliations":[["1 示例大学","1 Example University"]],
-  "meta":["稿件编号",["研究论文","Research article"]],
-  "items":[
-    {"type":"h","zh":"摘要","en":"Abstract"},
-    ["我们统计了 3 个果实。","We counted 3 fruits."],
-    {"type":"keywords","zh":"关键词　计数","en":"Keywords  Counting"},
-    {"type":"h","n":"1","zh":"方法","en":"Methods"},
-    {"type":"h","level":2,"n":"1.1","zh":"计数规则","en":"Counting rule"},
-    ["见图 1 和表 1 [1]。","See Fig. 1 and Table 1 [1]."],
-    {"type":"fig","n":"1","zh":"果实示例。","en":"Examples of fruit.","image":"f1.png","gloss":"Fruit 表示果实。"},
-    {"type":"table","n":"1","zh":"计数结果","en":"Counts","rows":[[["组别","Group"],["数量","Count"]],["A","<strong>3</strong>"]],"note":["注　单位为个。","Unit: fruit."]},
-    {"type":"eq","n":"1","mathml":"<math><mi>N</mi><mo>=</mo><mn>3</mn></math>"},
-    {"type":"alg","n":"1","zh":"累加计数","en":"Count accumulation","steps":[["将计数加一。","Increment the count."]]},
-    {"type":"h","zh":"参考文献","en":"References"},
-    {"type":"ref","n":"1","zh":"示例题名","en":"A. Example. Example title. 2020."}
+  "title": ["你只需要注意力机制", "Attention Is All You Need"],
+  "journal": "NeurIPS 2017",
+  "meta": ["arXiv:1706.03762v7", ["双语导读", "Reading guide"]],
+  "items": [
+    {"type":"h","n":"1","zh":"缩放点积注意力","en":"Scaled dot-product attention"},
+    ["图 1 比较了缩放前后的权重。","Figure 1 compares attention weights before and after scaling."],
+    {"type":"fig","n":"1","zh":"缩放对权重的影响。","en":"Effect of scaling on attention weights.","image":"cover.png","gloss":"灰蓝色表示未缩放，绿色表示已缩放。"},
+    {"type":"h","n":"2","zh":"多头注意力","en":"Multi-head attention"},
+    {"type":"table","n":"1","zh":"基础模型配置。","en":"Base configuration.","rows":[[["头数","Heads"],["每头键维度","Key dimension per head"]],["8","64"]]}
   ]
 }
 ```

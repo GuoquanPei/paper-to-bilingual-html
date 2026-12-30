@@ -2,13 +2,21 @@
 
 把英文论文做成可离线阅读和批注的单个 HTML 文件。可以只看中文、切回英文，或逐段对照。选中一句话写下问题，放大一幅图圈出细节，再把全文和笔记一起另存。
 
-**源码公开 · 仅限非商业使用**　[许可条款](LICENSE) · [下载示例 HTML](https://github.com/GuoquanPei/paper-to-bilingual-html/raw/refs/heads/main/examples/reader.html) · [技能说明](SKILL.md)
+**源码公开 · 仅限非商业使用**　[许可条款](LICENSE) · [技能说明](SKILL.md)
 
-![在模拟论文中对照阅读中文和英文，并为同一句话做标记](examples/preview.png)
+## 试读《Attention Is All You Need》
 
-## 先试读
+**[下载双语示例 HTML](https://github.com/GuoquanPei/paper-to-bilingual-html/raw/refs/heads/main/examples/reader.html)**　·　[查看示例输入](examples/paper.json)　·　[阅读原论文](https://arxiv.org/abs/1706.03762v7)
 
-下载 [examples/reader.html](examples/reader.html) 后，用近期版本的 Chrome、Edge 或其他支持 JavaScript 的浏览器打开。GitHub 的源码预览页不会运行阅读器。示例使用虚构的果园数据，无需安装 Python，也无需联网。
+下载后用 Chrome、Edge 等浏览器打开，无需安装 Python，也可离线阅读。GitHub 的源码预览页不会运行阅读器。
+
+![《Attention Is All You Need》摘要中英对照。左栏高亮中文译文，右栏选中英文原句并显示批注工具。](examples/preview.png)
+
+这份**节选导读**从 Transformer 的摘要原句和中文译文开始。读到缩放点积注意力时，可以放大图 1，圈出缩放前后变化最大的权重。再到表 1 对比不同注意力头数的 BLEU 分数，给实验结论写一条批注。
+
+原作由 Ashish Vaswani 等人发表于 [NeurIPS 2017](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)。示例依据 [arXiv 第 7 版](https://arxiv.org/pdf/1706.03762v7) 编写，引用摘要中的一个句子，讲解原文式（1），并选取原文表 3 的基础模型和 A 组实验数据。其余双语讲解、数值算例与配图由本项目编写和绘制。下载的示例不含预置批注。
+
+## 如何使用阅读器
 
 | 想做的事 | 操作 |
 | --- | --- |
@@ -82,4 +90,4 @@ python scripts/verify.py build/demo.html --screens build/check
 
 本项目采用[非商业使用许可 1.0](LICENSE)。允许依许可进行非商业学习、研究、修改和分享。未经权利人事先另行书面授权，禁止销售、提供收费服务、商业集成和其他商业使用。发布修改版时请保留许可、版权声明并说明改动。发布生成的 HTML 时请保留内嵌阅读器的许可注释。
 
-论文、译文和个人笔记等独立内容的权利归属不因使用本工具而改变。第三方依赖适用各自的许可。提交问题时，请只附可公开的最小示例。
+《Attention Is All You Need》原文及相关第三方材料的权利归原权利人。项目许可不对这些材料另行授权。论文、译文和个人笔记等独立内容的权利归属不因使用本工具而改变。第三方依赖适用各自的许可。提交问题时，请只附可公开的最小示例。
